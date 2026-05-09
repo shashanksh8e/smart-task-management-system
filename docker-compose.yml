@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    container_name: smart_task_db
+    environment:
+      POSTGRES_USER: taskuser
+      POSTGRES_PASSWORD: taskpass
+      POSTGRES_DB: taskdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+  web:
+    build: .
+    container_name: smart_task_web
+    depends_on:
+      - db
+    ports:
+      - "5000:5000"
+    environment:
+      SECRET_KEY: super-secret-key
+      DATABASE_URL: postgresql://taskuser:taskpass@db:5432/taskdb
+    volumes:
+      - .:/app
+
+volumes:
+  postgres_data:

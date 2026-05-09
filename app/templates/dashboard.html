@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <div>
+        <h2>Welcome back, {{ username }}</h2>
+        <p>Track your work, update status quickly, and monitor productivity in real time.</p>
+    </div>
+    <div class="hero-actions">
+        <button class="btn btn-secondary btn-small" id="themeToggleBtn" type="button">Dark Mode</button>
+        <div class="realtime-indicator" id="socketStatus">Live updates enabled</div>
+    </div>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <p>Total Tasks</p>
+        <h3 id="totalTasks">0</h3>
+    </div>
+    <div class="stat-card">
+        <p>Completed</p>
+        <h3 id="completedTasks">0</h3>
+    </div>
+    <div class="stat-card">
+        <p>Pending</p>
+        <h3 id="pendingTasks">0</h3>
+    </div>
+    <div class="stat-card">
+        <p>Completion</p>
+        <h3><span id="completionPercentage">0.0</span>%</h3>
+    </div>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h3>Create New Task</h3>
+        <form id="taskForm">
+            <label for="title">Title</label>
+            <input type="text" id="title" required>
+
+            <label for="description">Description</label>
+            <textarea id="description"></textarea>
+
+            <label for="priority">Priority</label>
+            <select id="priority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+
+            <label for="status">Status</label>
+            <select id="status">
+                <option selected>Pending</option>
+                <option>Completed</option>
+            </select>
+
+            <button class="btn btn-primary btn-block" type="submit">Add Task</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Task Controls</h3>
+        <label for="searchInput">Search by title</label>
+        <input type="text" id="searchInput" placeholder="Search tasks...">
+
+        <label for="priorityFilter">Filter by priority</label>
+        <select id="priorityFilter">
+            <option value="All">All</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+
+        <label for="statusFilter">Filter by status</label>
+        <select id="statusFilter">
+            <option value="All">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+        </select>
+    </div>
+</section>
+
+<section class="card">
+    <div class="task-list-header">
+        <h3>Task List</h3>
+        <button class="btn btn-secondary btn-small" id="refreshBtn" type="button">Refresh</button>
+    </div>
+    <div id="taskList"></div>
+</section>
+
+<div id="toast" class="toast"></div>
+<div class="modal-backdrop hidden" id="editModalBackdrop">
+    <div class="modal-card">
+        <h3>Edit Task</h3>
+        <form id="editTaskForm">
+            <input type="hidden" id="editTaskId">
+            <label for="editTitle">Title</label>
+            <input type="text" id="editTitle" required>
+
+            <label for="editDescription">Description</label>
+            <textarea id="editDescription"></textarea>
+
+            <label for="editPriority">Priority</label>
+            <select id="editPriority" required>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <label for="editStatus">Status</label>
+            <select id="editStatus" required>
+                <option>Pending</option>
+                <option>Completed</option>
+            </select>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" type="button" id="cancelEditBtn">Cancel</button>
+                <button class="btn btn-primary" type="submit">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
